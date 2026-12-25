@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* Teal is sampled from the brochure (#05626B). Every other tone is a tint or shade of it. */
+@theme {
+  --color-brand-950: #04292e;
+  --color-brand-900: #063b41;
+  --color-brand-800: #064d55;
+  --color-brand-700: #05626b;
+  --color-brand-600: #127a84;
+  --color-brand-400: #58a9ae;
+  --color-brand-200: #bfe0e1;
+  --color-brand-100: #ddeeee;
+  --color-brand-50: #f1f8f8;
+  --color-ink: #10282c;
+  --color-muted: #52676a;
+  --color-line: #d7e4e5;
+  --color-danger: #b3261e;
+
+  --font-sans: var(--font-inter), var(--font-inter-ext), system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-manrope-ext), system-ui, sans-serif;
+  --font-script: var(--font-dancing), cursive;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+  --text-display: clamp(2.75rem, 1.35rem + 5.6vw, 6.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(2.125rem, 1.45rem + 2.8vw, 4rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.035em;
+  --text-heading: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.022em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    font-weight: 500;
+  }
+  p {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: white;
+  }
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-ink);
+  }
+  dialog::backdrop {
+    background: rgb(4 41 46 / 0.6);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility section {
+  padding-block: clamp(5rem, 9vw, 9rem);
+}
+
+/* Hero: the thin line under each chapter fills for as long as its video plays. */
+@keyframes chapter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+@utility animate-rise {
+  animation: rise 1.1s var(--ease-soft) both;
+}
+
+/* Itinerary stops stay fully visible unless the route script has started. */
+[data-route="on"] [data-stop] {
+  transition:
+    opacity 0.7s var(--ease-soft),
+    transform 0.8s var(--ease-soft);
+}
+[data-route="on"] [data-stop]:not([data-reached]) {
+  opacity: 0.25;
+  transform: translateY(26px);
+}
+[data-route="on"] [data-stop] [data-stop-photo] {
+  transition: clip-path 1s var(--ease-soft);
+  clip-path: inset(0 round 18px);
+}
+[data-route="on"] [data-stop]:not([data-reached]) [data-stop-photo] {
+  clip-path: inset(18% 12% 18% 12% round 18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+src/generated
+storage/uploads/*
+!storage/uploads/.gitkeep
+next-env.d.ts
+*.tsbuildinfo
+dev.log
