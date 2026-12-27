@@ -34,9 +34,12 @@ export async function SiteFooter() {
       <div className="wrap pt-20 pb-10 lg:pt-28">
         <div className="grid gap-14 lg:grid-cols-[0.62fr_2fr] lg:gap-16">
           <div>
-            <span className="relative block h-20 w-52">
-              <Image src={s.logoLightUrl} alt={s.siteName} fill sizes="416px" unoptimized={!s.logoLightUrl.startsWith("/")} className="object-contain object-left" />
-            </span>
+            <div className="flex items-start">
+              <span className="relative block aspect-[839/388] h-20 shrink-0">
+                <Image src={s.logoLightUrl} alt={s.siteName} fill sizes="416px" unoptimized={!s.logoLightUrl.startsWith("/")} className="object-contain object-left" />
+              </span>
+              <span aria-hidden className="mt-2 text-xs leading-none font-medium text-white/80">™</span>
+            </div>
             {social.length > 0 && (
               <ul className="mt-9 -ml-2.5 flex gap-1">
                 {social.map((link) => (
@@ -81,12 +84,16 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-20 border-t border-white/15 pt-7 text-sm leading-relaxed text-brand-200">
-          All Rights Reserved by Akshar Consultancy | Website Created by{" "}
-          <a href="https://www.sonicreative.work" target="_blank" rel="noopener" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white">
-            Soni Creative – Yash Soni
-          </a>
-        </p>
+        <div className="mt-20 grid gap-3 border-t border-white/15 pt-7 text-center text-sm leading-relaxed text-brand-200 md:grid-cols-3 md:items-center">
+          <span aria-hidden className="hidden md:block" />
+          <p>All Rights Reserved by Akshar Consultancy</p>
+          <p className="md:text-right">
+            Website Created by{" "}
+            <a href="https://www.sonicreative.work" target="_blank" rel="noopener" className="text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white">
+              Soni Creative – Yash Soni
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

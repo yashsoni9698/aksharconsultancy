@@ -15,7 +15,7 @@ export async function Statistics() {
         </Reveal>
         <dl className="grid grid-cols-2 gap-x-6 gap-y-12 sm:gap-x-12 lg:gap-y-16">
           {statistics.map((stat, i) => (
-            <Reveal key={stat.id} delay={i * 0.08} className="flex flex-col-reverse justify-end border-t border-line pt-5">
+            <Reveal key={stat.id} delay={i * 0.08} repeat className="flex flex-col-reverse justify-end border-t border-line pt-5">
               <dt className="mt-3 text-[0.9375rem] text-muted sm:text-base">{stat.label}</dt>
               <dd className="font-display text-[clamp(2.75rem,1rem+6.4vw,6.5rem)] leading-none font-medium tracking-[-0.055em] text-brand-700">
                 <CountUp value={stat.value} suffix={stat.suffix} />

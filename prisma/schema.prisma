@@ -105,6 +105,10 @@ model HomepageVideo {
   id              String   @id @default(cuid())
   title           String
   description     String   @default("")
+  /// Shown as the hero headline while this video plays. Empty uses the site-wide headline.
+  headline        String   @default("")
+  /// Shown as the hero paragraph while this video plays. Empty uses the site-wide text.
+  heroText        String   @default("")
   videoUrl        String
   posterUrl       String   @default("")
   durationSeconds Int      @default(10)
@@ -279,4 +283,11 @@ model AboutUsContent {
   imageUrl       String
   imageSecondary String   @default("")
   updatedAt      DateTime @updatedAt
+}
+/// Heartbeat rows. A scheduled call to /api/keepalive adds one and removes old ones,
+/// so the free Supabase project sees activity and is not paused.
+model KeepAlive {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  @@index([createdAt])
 }

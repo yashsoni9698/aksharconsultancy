@@ -51,11 +51,13 @@ export function SiteHeader({ siteName, logo, logoLight }: Props) {
       }`}
     >
       <div className={`wrap flex items-center justify-between gap-6 transition-[height] duration-500 ${solid ? "h-18" : "h-20 lg:h-24"}`}>
-        <Link href="/" className="relative block h-12 w-32 shrink-0 lg:h-14 lg:w-37" aria-label={`${siteName}, home`}>
+        <div className="flex shrink-0 items-start">
+        <Link href="/" className="relative block aspect-[839/388] h-14 shrink-0 lg:h-16" aria-label={`${siteName}, home`}>
           <Image src={logoLight} alt="" fill sizes="296px" loading="eager" unoptimized={!logoLight.startsWith("/")} className={`object-contain object-left transition-opacity duration-500 ${solid ? "opacity-0" : ""}`} />
           <Image src={logo} alt="" fill sizes="296px" loading="eager" unoptimized={!logo.startsWith("/")} className={`object-contain object-left transition-opacity duration-500 ${solid ? "" : "opacity-0"}`} />
         </Link>
-
+        <span aria-hidden className="mt-1.5 text-[0.7rem] leading-none font-medium text-current opacity-80 lg:mt-2">™</span>
+        </div>
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex gap-1">
             {links.map(([label, href]) => (

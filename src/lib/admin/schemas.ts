@@ -43,6 +43,8 @@ export const schemas = {
   videos: z.object({
     title: text(80, "Title"),
     description: optional(200),
+    headline: optional(80),
+    heroText: optional(220),
     videoUrl: media("a video"),
     posterUrl: optionalMedia,
     durationSeconds: integer(4, 60, "Choose between 4 and 60 seconds"),

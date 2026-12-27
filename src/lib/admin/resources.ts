@@ -127,6 +127,8 @@ export const resources: Record<ResourceKey, Resource> = {
       { name: "posterUrl", label: "Fallback image", type: "image", hint: "Shown while the video loads, and on slow connections. Use a frame from the video." },
       { name: "title", label: "Title", type: "text", half: true, hint: "Shown under the video on the homepage." },
       { name: "durationSeconds", label: "Seconds on screen", type: "number", half: true },
+      { name: "headline", label: "Headline", type: "text", hint: "Big text shown while this video plays. Leave empty to use the homepage headline from Settings." },
+      { name: "heroText", label: "Paragraph", type: "textarea", rows: 3, hint: "Short text under the headline. Leave empty to use the homepage text from Settings." },
       { name: "description", label: "Description", type: "text", hint: "For your own reference." },
       visible("Turn off to skip this video."),
     ],

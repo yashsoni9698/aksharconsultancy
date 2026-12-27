@@ -7,7 +7,7 @@ import { Photo } from "@/components/media/Photo";
 import { ButtonLink } from "@/components/ui/Button";
 import type { Video } from "@/lib/content";
 
-type Slide = Pick<Video, "id" | "title" | "description" | "videoUrl" | "posterUrl" | "durationSeconds">;
+type Slide = Pick<Video, "id" | "title" | "description" | "headline" | "heroText" | "videoUrl" | "posterUrl" | "durationSeconds">;
 type Connection = { saveData?: boolean; effectiveType?: string };
 
 export function Hero({ slides, name, headline, text }: { slides: Slide[]; name: string; headline: string; text: string }) {
@@ -70,24 +70,28 @@ export function Hero({ slides, name, headline, text }: { slides: Slide[]; name: 
               playing={i === current && !paused && !away}
             />
           ))}
+          <div className="absolute inset-0 bg-brand-950/[0.28]" />
+          <div className="absolute inset-0 bg-brand-800/10" />
           <div className="absolute inset-0 bg-linear-to-t from-brand-950/80 via-brand-950/15 to-brand-950/40" />
           <div className="absolute inset-0 bg-linear-to-r from-brand-950/50 to-transparent to-65%" />
         </m.div>
 
-        <m.div className="wrap relative flex h-full flex-col justify-end pb-7 lg:pb-9" style={still ? undefined : { y: contentY, opacity: contentOpacity }}>
-          <p className="animate-rise font-display text-sm font-medium tracking-[0.14em] uppercase">{name}</p>
-          <h1 className="animate-rise mt-5 max-w-[12.5em] text-display" style={{ animationDelay: "90ms" }}>
-            {headline}
+        <m.div className="wrap relative flex h-full flex-col pb-7 lg:pb-9" style={still ? undefined : { y: contentY, opacity: contentOpacity }}>
+          <div className="flex flex-1 flex-col justify-center pt-20">
+          <p key={`label-${current}`} className="animate-rise font-display text-sm font-medium tracking-[0.14em] uppercase">{name}</p>
+          <h1 key={`headline-${current}`} className="animate-rise mt-5 max-w-[12.5em] text-display" style={{ animationDelay: "90ms" }}>
+            {slides[current]?.headline || headline}
           </h1>
-          <p className="animate-rise mt-6 max-w-[34em] text-lead text-white/88" style={{ animationDelay: "180ms" }}>
-            {text}
+          <p key={`text-${current}`} className="animate-rise mt-6 max-w-[34em] text-lead text-white/88" style={{ animationDelay: "180ms" }}>
+            {slides[current]?.heroText || text}
           </p>
           <div className="animate-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "270ms" }}>
             <ButtonLink href="/packages" look="light">Explore Destinations</ButtonLink>
             <ButtonLink href="/contact" look="glass">Talk to Our Experts</ButtonLink>
           </div>
+          </div>
 
-          <div className="mt-10 flex items-end gap-5 lg:mt-14 lg:gap-8">
+          <div className="flex items-end gap-5 lg:gap-8">
             <ul className="grid flex-1 auto-cols-fr grid-flow-col gap-3 lg:gap-6" aria-label="Background videos">
               {slides.map((slide, i) => (
                 <li key={slide.id}>

@@ -4,8 +4,8 @@ import { m, LazyMotion, domAnimation, useReducedMotion } from "framer-motion";
 
 const ease = [0.22, 0.8, 0.24, 1] as const;
 
-/** A single quiet fade-up. Use on headings and groups, not on every element. */
-export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+/** A single quiet fade-up. Use on headings and groups, not on every element. With `repeat`, it plays again each time it scrolls into view. */
+export function Reveal({ children, className, delay = 0, repeat = false }: { children: React.ReactNode; className?: string; delay?: number; repeat?: boolean }) {
   const still = useReducedMotion();
   return (
     <LazyMotion features={domAnimation} strict>
@@ -13,7 +13,7 @@ export function Reveal({ children, className, delay = 0 }: { children: React.Rea
         className={className}
         initial={still ? false : { opacity: 0, y: 26 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+        viewport={{ once: !repeat, margin: "0px 0px -12% 0px" }}
         transition={{ duration: 0.9, delay, ease }}
       >
         {children}
