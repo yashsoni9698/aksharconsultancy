@@ -46,7 +46,7 @@ export function ServiceGrid({ items }: { items: Item[] }) {
   return (
     <LazyMotion features={domAnimation} strict>
       <m.ul
-        className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4"
+        className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5 xl:grid-cols-4"
         initial={still ? false : "hidden"}
         whileInView="show"
         viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -61,26 +61,26 @@ export function ServiceGrid({ items }: { items: Item[] }) {
             >
               <Link
                 href="/visa-services"
-                className="group relative flex h-full min-h-44 flex-col overflow-hidden rounded-[18px] border border-brand-700/10 bg-white p-6 transition-all duration-500 ease-soft hover:-translate-y-1.5 hover:border-brand-700 hover:shadow-[0_18px_40px_-18px_rgba(5,98,107,0.45)] focus-visible:-translate-y-1.5"
+                className="group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl border border-brand-700/10 bg-white p-4 transition-all duration-500 ease-soft active:bg-brand-50 sm:min-h-44 sm:flex-col sm:items-stretch sm:gap-0 sm:rounded-[18px] sm:p-6 sm:active:bg-white sm:hover:-translate-y-1.5 sm:hover:border-brand-700 sm:hover:shadow-[0_18px_40px_-18px_rgba(5,98,107,0.45)] sm:focus-visible:-translate-y-1.5"
               >
                 {/* Fills from the bottom on hover. */}
-                <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-brand-700 transition-transform duration-500 ease-soft group-hover:scale-y-100" />
-                <span className="relative flex items-start justify-between">
-                  <span className="grid size-12 place-items-center rounded-full bg-brand-50 text-brand-700 transition-colors duration-500 group-hover:bg-white/15 group-hover:text-white">
-                    <Icon className="size-6 transition-transform duration-500 ease-soft group-hover:scale-110" strokeWidth={1.6} aria-hidden />
+                <span aria-hidden className="absolute inset-0 hidden origin-bottom scale-y-0 bg-brand-700 transition-transform duration-500 ease-soft sm:block sm:group-hover:scale-y-100" />
+                <span className="relative flex shrink-0 items-start justify-between">
+                  <span className="grid size-11 place-items-center rounded-full bg-brand-50 text-brand-700 transition-colors duration-500 sm:size-12 sm:group-hover:bg-white/15 sm:group-hover:text-white">
+                    <Icon className="size-6 transition-transform duration-500 ease-soft sm:group-hover:scale-110" strokeWidth={1.6} aria-hidden />
                   </span>
-                  <span className="text-sm tabular-nums text-brand-400 transition-colors duration-500 group-hover:text-white/60">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="hidden text-sm tabular-nums text-brand-400 transition-colors duration-500 sm:block sm:group-hover:text-white/60">{String(i + 1).padStart(2, "0")}</span>
                 </span>
-                <span className="relative mt-auto pt-8">
-                  <span className="flex items-end justify-between gap-3">
-                    <h3 className="font-sans text-lg leading-snug font-medium tracking-[-0.01em] text-ink transition-colors duration-500 group-hover:text-white">{item.title}</h3>
-                    <ArrowUpRight className="size-5 shrink-0 -translate-x-1 translate-y-1 text-brand-700 opacity-0 transition-all duration-500 ease-soft group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-white group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100" aria-hidden />
+                <span className="relative min-w-0 flex-1 sm:mt-auto sm:pt-8">
+                  <span className="flex items-center justify-between gap-3 sm:items-end">
+                    <h3 className="font-sans text-base leading-snug font-medium tracking-[-0.01em] text-ink transition-colors duration-500 sm:text-lg sm:group-hover:text-white">{item.title}</h3>
+                    <ArrowUpRight className="size-5 shrink-0 text-brand-700 transition-all duration-500 ease-soft sm:-translate-x-1 sm:translate-y-1 sm:opacity-0 sm:group-hover:translate-x-0 sm:group-hover:translate-y-0 sm:group-hover:text-white sm:group-hover:opacity-100 sm:group-focus-visible:translate-x-0 sm:group-focus-visible:translate-y-0 sm:group-focus-visible:opacity-100" aria-hidden />
                   </span>
                   {describe(item) && (
-                    /* Opens on hover or keyboard focus: the grid row grows from 0 to its natural height. */
-                    <span className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-soft group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
+                    /* Always visible on mobile (no hover on touch). From sm up it opens on hover or keyboard focus. */
+                    <span className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-soft sm:grid-rows-[0fr] sm:group-hover:grid-rows-[1fr] sm:group-focus-visible:grid-rows-[1fr]">
                       <span className="overflow-hidden">
-                        <span className="block pt-2 text-sm leading-relaxed text-white/80 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100">{describe(item)}</span>
+                        <span className="block pt-1 text-sm leading-relaxed text-muted transition-opacity duration-500 sm:pt-2 sm:text-white/80 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">{describe(item)}</span>
                       </span>
                     </span>
                   )}
