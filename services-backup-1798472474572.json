@@ -1,0 +1,172 @@
+[
+  {
+    "id": "cmy2zuxmp0005geourpletdyz",
+    "title": "Student Visa",
+    "summary": "For studying abroad, from choosing where to go to preparing your application.",
+    "group": "VISA",
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp0006geou5hbtmn9f",
+    "title": "Visitor Visa",
+    "summary": "For holidays, business trips and visits to family and friends.",
+    "group": "VISA",
+    "isActive": true,
+    "order": 1,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp0007geoupbnb363u",
+    "title": "Family Visa",
+    "summary": "For joining or bringing together family members who live abroad.",
+    "group": "VISA",
+    "isActive": true,
+    "order": 2,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp0008geoulm2npise",
+    "title": "Immigration Visa",
+    "summary": "For permanent and long-term moves, including employment and investor categories.",
+    "group": "VISA",
+    "isActive": true,
+    "order": 3,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp0009geou14vug3z8",
+    "title": "Work Permit",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000ageousduljo1e",
+    "title": "PR / TR Visa",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 1,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000bgeoudm1zp2xm",
+    "title": "OCI Services",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 2,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000cgeouugtlbsxi",
+    "title": "FRRO Services",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 3,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000dgeouij0eocgd",
+    "title": "Passport New / Renewal",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 4,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000egeouk8z5exzb",
+    "title": "Attestation & Apostille by MEA",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 5,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000fgeou4jnjnobb",
+    "title": "Domestic & International Tour Packages",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 6,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000ggeouzw39z56x",
+    "title": "Flight Tickets",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 7,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000hgeounlt6al0z",
+    "title": "Hotel / Resort Booking",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 8,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000igeouz2620203",
+    "title": "Forex Services",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 9,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000jgeousdcchf64",
+    "title": "Insurance",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 10,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000kgeouedda47hm",
+    "title": "Bank Balance Services",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 11,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  },
+  {
+    "id": "cmy2zuxmp000lgeoumaqou4kz",
+    "title": "SIP / STP / SWP Mutual Fund",
+    "summary": "",
+    "group": "SERVICE",
+    "isActive": true,
+    "order": 12,
+    "createdAt": "2026-12-25T12:56:11.713Z",
+    "updatedAt": "2026-12-25T12:56:11.713Z"
+  }
+]
