@@ -13,6 +13,12 @@ export const cloudinaryConfig = () => {
   };
 };
 
+export const supabaseConfig = () => {
+  const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_BUCKET } = process.env;
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) return null;
+  return { url: SUPABASE_URL.replace(/\/+$/, ""), serviceKey: SUPABASE_SERVICE_ROLE_KEY, bucket: SUPABASE_BUCKET || "uploads" };
+};
+
 export const emailProvider = (): "resend" | "smtp" | null => {
   if (process.env.RESEND_API_KEY) return "resend";
   if (process.env.SMTP_HOST && process.env.SMTP_USER) return "smtp";

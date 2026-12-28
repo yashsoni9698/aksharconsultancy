@@ -2,13 +2,14 @@ import "server-only";
 import { createReadStream, createWriteStream } from "node:fs";
 import { mkdir, open, rename, stat, unlink, writeFile } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { v2 as cloudinary } from "cloudinary";
 import { fileTypeFromBuffer } from "file-type";
 import sharp from "sharp";
-import { cloudinaryConfig } from "@/lib/env";
+import { cloudinaryConfig, supabaseConfig } from "@/lib/env";
 
 export const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 200 * 1024 * 1024;
@@ -28,6 +29,9 @@ function configureCloudinary() {
   return config;
 }
 
+/** New Supabase "secret" keys are not JWTs and go in `apikey` only; legacy service_role keys are JWTs. */
+const supabaseHeaders = (key: string): Record<string, string> =>
+  key.startsWith("eyJ") ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key };
 /** Lets the browser send a large video straight to Cloudinary without seeing the API secret. */
 export function signVideoUpload() {
   const config = configureCloudinary();
@@ -55,7 +59,9 @@ function limit(max: number) {
  * the file. Videos are checked by their first bytes, never by name or header.
  */
 export async function saveUpload(body: ReadableStream<Uint8Array>, kind: "image" | "video"): Promise<string> {
-  const dir = uploadDir();
+  // With Cloudinary the final file is not kept on disk, so scratch files go to the OS
+  // temp folder. Hosts like Vercel have a read-only project folder.
+  const dir = cloudinaryConfig() || supabaseConfig() ? tmpdir() : uploadDir();
   await mkdir(dir, { recursive: true });
   const temp = path.join(/* turbopackIgnore: true */ dir, `.${randomUUID()}.part`);
   try {
@@ -94,6 +100,17 @@ export async function saveUpload(body: ReadableStream<Uint8Array>, kind: "image"
           .end(image);
       });
     }
+    const supabase = supabaseConfig();
+    if (supabase) {
+      const objectPath = `images/${randomUUID()}.webp`;
+      const response = await fetch(`${supabase.url}/storage/v1/object/${supabase.bucket}/${objectPath}`, {
+        method: "POST",
+        headers: { ...supabaseHeaders(supabase.serviceKey), "Content-Type": "image/webp", "Cache-Control": "max-age=31536000" },
+        body: new Uint8Array(image),
+      });
+      if (!response.ok) throw new Error(`Supabase Storage upload failed (${response.status}): ${await response.text()}`);
+      return `${supabase.url}/storage/v1/object/public/${supabase.bucket}/${objectPath}`;
+    }
     const name = `${randomUUID()}.webp`;
     await writeFile(path.join(/* turbopackIgnore: true */ dir, name), image);
     return `/media/${name}`;
@@ -125,6 +142,18 @@ export async function removeMedia(url: string) {
     if (url.startsWith("/media/")) {
       const name = url.slice("/media/".length);
       if (MEDIA_NAME.test(name)) await unlink(path.join(/* turbopackIgnore: true */ uploadDir(), name));
+      return;
+    }
+    const supabase = supabaseConfig();
+    const prefix = supabase && `${supabase.url}/storage/v1/object/public/${supabase.bucket}/`;
+    if (supabase && prefix && url.startsWith(prefix)) {
+      const objectPath = url.slice(prefix.length);
+      if (/^images\/[0-9a-f-]{36}\.webp$/.test(objectPath)) {
+        await fetch(`${supabase.url}/storage/v1/object/${supabase.bucket}/${objectPath}`, {
+          method: "DELETE",
+          headers: supabaseHeaders(supabase.serviceKey),
+        });
+      }
       return;
     }
     const config = configureCloudinary();
