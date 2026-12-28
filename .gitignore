@@ -8,3 +8,5 @@ storage/uploads/*
 next-env.d.ts
 *.tsbuildinfo
 dev.log
+.vercel
+.env*
