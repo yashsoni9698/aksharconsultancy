@@ -106,21 +106,26 @@ export async function signIn(_previous: { error: string } | null, form: FormData
   const wrong = { error: "That email and password do not match. After five tries, sign-in pauses for 15 minutes." };
   if (!email || !password || password.length > 200) return wrong;
 
-  const user = await db.adminUser.findUnique({ where: { email } });
-  const matches = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
-  if (!user || !user.isActive) return wrong;
-  if (user.lockedUntil && user.lockedUntil > new Date()) return wrong;
+  try {
+    const user = await db.adminUser.findUnique({ where: { email } });
+    const matches = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
+    if (!user || !user.isActive) return wrong;
+    if (user.lockedUntil && user.lockedUntil > new Date()) return wrong;
 
-  if (!matches) {
-    const { failedLogins } = await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: { increment: 1 } }, select: { failedLogins: true } });
-    if (failedLogins >= MAX_ATTEMPTS) {
-      await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) } });
+    if (!matches) {
+      const { failedLogins } = await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: { increment: 1 } }, select: { failedLogins: true } });
+      if (failedLogins >= MAX_ATTEMPTS) {
+        await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) } });
+      }
+      return wrong;
     }
-    return wrong;
-  }
 
-  await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null, lastLoginAt: new Date() } });
-  await createSession(user.id);
+    await db.adminUser.update({ where: { id: user.id }, data: { failedLogins: 0, lockedUntil: null, lastLoginAt: new Date() } });
+    await createSession(user.id);
+  } catch (error) {
+    console.error("Sign-in failed:", error);
+    return { error: "Sign-in is not available right now. Please try again in a minute." };
+  }
   redirect("/admin/dashboard");
 }
 
