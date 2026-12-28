@@ -118,7 +118,16 @@ export const settingsSchema = z.object({
   seoImageUrl: optionalMedia,
   email: z.email("Enter a valid email address"),
   emailSecondary: z.union([z.literal(""), z.email("Enter a valid email address")]).default(""),
-  enquiryEmail: z.email("Enter a valid email address"),
+  enquiryEmail: z
+    .string()
+    .transform((v) => v.split(/[,;\s]+/).map((e) => e.trim().toLowerCase()).filter(Boolean))
+    .pipe(
+      z
+        .array(z.email("Enter valid email addresses, separated by commas"))
+        .min(1, "Enter at least one email address")
+        .max(10, "Use at most 10 email addresses"),
+    )
+    .transform((list) => [...new Set(list)].join(", ")),
   phone: text(30, "Contact number"),
   phoneSecondary: optional(30),
   landline: optional(30),

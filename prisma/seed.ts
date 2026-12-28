@@ -29,7 +29,7 @@ async function main() {
       seoImageUrl: "/brand/share.jpg",
       email: "aksharconsultancy2017@gmail.com",
       emailSecondary: "aksharconsultancy123@gmail.com",
-      enquiryEmail: "aksharconsultancy2017@gmail.com",
+      enquiryEmail: "akshar.getvisa@yahoo.com, travelwithaksharconsultancy@gmail.com, aksharconsultancy123@gmail.com",
       phone: "+91 98987 81904",
       phoneSecondary: "+91 72078 78720",
       landline: "(0268) 4059946",

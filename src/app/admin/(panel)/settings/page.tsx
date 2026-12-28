@@ -15,7 +15,7 @@ const fields: Field[] = [
   { name: "phoneSecondary", label: "Second number", type: "text", half: true },
   { name: "landline", label: "Landline", type: "text", half: true },
   { name: "whatsapp", label: "WhatsApp number", type: "text", half: true, placeholder: "+91 98987 81904" },
-  { name: "enquiryEmail", label: "Send enquiries to", type: "text", hint: "The inbox that receives messages from the website forms." },
+  { name: "enquiryEmail", label: "Send enquiries to", type: "text", hint: "Inboxes that receive messages from the website forms. Separate several addresses with commas." },
   { name: "address", label: "Office address", type: "textarea", rows: 2 },
   { name: "mapsUrl", label: "Google Maps link", type: "text", hint: "Opens when visitors press “Open in Google Maps”." },
   { name: "mapsEmbedQuery", label: "Place shown on the map", type: "text", hint: "What you would type into Google Maps to find the office. Leave empty to use the address." },

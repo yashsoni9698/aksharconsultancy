@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { emailProvider } from "@/lib/env";
 
-type Mail = { to: string; replyTo: string; subject: string; text: string; html: string };
+type Mail = { to: string[]; replyTo: string; subject: string; text: string; html: string };
 
 export async function sendMail(mail: Mail): Promise<"SENT" | "FAILED" | "NOT_CONFIGURED"> {
   const provider = emailProvider();

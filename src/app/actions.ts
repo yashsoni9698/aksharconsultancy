@@ -34,7 +34,7 @@ export async function submitEnquiry(input: z.input<typeof requestSchema>): Promi
   // Take the package name from the database, not from the browser.
   const pkg = packageId ? await db.tourPackage.findUnique({ where: { id: packageId }, select: { name: true } }) : null;
   const settings = await db.websiteSettings.findUniqueOrThrow({ where: { id: 1 }, select: { enquiryEmail: true } });
-  const status = await sendMail({ to: settings.enquiryEmail, replyTo: fields.email, ...enquiryMail({ ...fields, packageName: pkg?.name ?? "" }) });
+  const status = await sendMail({ to: settings.enquiryEmail.split(/[,;\s]+/).filter(Boolean), replyTo: fields.email, ...enquiryMail({ ...fields, packageName: pkg?.name ?? "" }) });
   if (status !== "SENT") return { ok: false, error: "Your enquiry could not be emailed right now. Please use Send via WhatsApp, or call us." };
   return { ok: true };
 }
