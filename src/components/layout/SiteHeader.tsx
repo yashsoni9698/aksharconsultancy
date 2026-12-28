@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/Button";
 const links = [
   ["Home", "/"],
   ["About Us", "/about"],
-  ["Visa Services", "/visa-services"],
+  ["Our Services", "/visa-services"],
   ["Tour Packages", "/packages"],
   ["Success Stories", "/visa-success"],
   ["Our Team", "/team"],

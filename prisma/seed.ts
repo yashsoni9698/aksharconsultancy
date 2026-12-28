@@ -82,11 +82,11 @@ async function main() {
       ["Visitor Visa", "For holidays, business trips and visits to family and friends."],
       ["Family Visa", "For joining or bringing together family members who live abroad."],
       ["Immigration Visa", "For permanent and long-term moves, including employment and investor categories."],
+      ["Work Visa", "For taking up a job or posting abroad, with help on permits and paperwork."],
     ];
     const services = [
-      "Work Permit", "PR / TR Visa", "OCI Services", "FRRO Services", "Passport New / Renewal", "Attestation & Apostille by MEA",
-      "Domestic & International Tour Packages", "Flight Tickets", "Hotel / Resort Booking", "Forex Services", "Insurance",
-      "Bank Balance Services", "SIP / STP / SWP Mutual Fund",
+      "OCI Services", "Passport New / Renewal", "Domestic and International Tour Package", "Hotel / Resort Booking", "Insurance",
+      "Flight Booking", "PR/TR Visa", "FRRO Services", "Forex Services", "Bank Balance Services",
     ];
     const support = [
       ["Counselling", "We talk through your goals and the options open to you."],
