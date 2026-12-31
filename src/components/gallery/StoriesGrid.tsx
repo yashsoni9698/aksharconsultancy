@@ -25,7 +25,7 @@ export function StoriesGrid({ stories, openId }: { stories: Story[]; openId?: st
             <Reveal delay={(i % 3) * 0.07}>
               <button type="button" onClick={() => setIndex(i)} aria-label={`Open image: ${story.description || story.title}`} className="group block w-full text-left">
                 <span className="relative block aspect-[3/4] overflow-hidden rounded-[18px] bg-brand-100">
-                  <Photo src={story.imageUrl} alt="" sizes="(min-width: 1024px) 33vw, 50vw" className="transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.05]" />
+                  <Photo src={story.imageUrl} alt="" sizes="(min-width: 1024px) 33vw, 50vw" fit="contain" />
                 </span>
                 {story.title && <span className="mt-4 block font-display font-medium sm:text-lg">{story.title}</span>}
                 {story.description && <span className="mt-0.5 block text-sm text-muted sm:text-[0.9375rem]">{story.description}</span>}
