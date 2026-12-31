@@ -51,7 +51,7 @@ export const schemas = {
     isActive: z.boolean().default(true),
   }),
   stories: z.object({
-    title: text(100, "Title"),
+    title: optional(100),
     description: optional(250),
     imageUrl: media("an image"),
     isActive: z.boolean().default(true),

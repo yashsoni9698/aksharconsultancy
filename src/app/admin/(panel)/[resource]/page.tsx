@@ -31,7 +31,7 @@ export default async function ListPage({ params }: Props) {
     };
     return {
       id: String(r.id),
-      primary: String(view[config.primary] ?? ""),
+      primary: String(view[config.primary] ?? "") || `Untitled ${config.singular}`,
       secondary: String(view[config.secondary ?? ""] ?? ""),
       thumbnail: String(view[config.thumbnail ?? ""] ?? ""),
       isActive: !!r.isActive,

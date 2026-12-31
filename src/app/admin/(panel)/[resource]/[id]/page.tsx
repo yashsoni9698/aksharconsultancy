@@ -25,7 +25,7 @@ export default async function EditPage({ params }: { params: Promise<{ resource:
 
   return (
     <>
-      <PageTitle title={isNew ? `Add ${config.singular}` : String(record![config.primary])} back={{ href: `/admin/${resource}`, label: config.title.toLowerCase() }}>
+      <PageTitle title={isNew ? `Add ${config.singular}` : String(record![config.primary] || `Untitled ${config.singular}`)} back={{ href: `/admin/${resource}`, label: config.title.toLowerCase() }}>
         {resource === "packages" && !!record?.isActive && <a href={`/packages/${record.slug}`} target="_blank" className={quietButton}>View on website</a>}
       </PageTitle>
       <ContentForm resource={resource} id={isNew ? null : id} fields={config.fields} initial={initial} submitLabel={isNew ? `Add ${config.singular}` : "Save changes"} />

@@ -71,9 +71,9 @@ export const resources: Record<ResourceKey, Resource> = {
     thumbnail: "imageUrl",
     defaults: { isActive: true },
     fields: [
-      { name: "imageUrl", label: "Image", type: "image", hint: "Cover passport and visa numbers before uploading." },
-      { name: "title", label: "Title", type: "text", placeholder: "Student visa, Canada" },
-      { name: "description", label: "Short description", type: "textarea", rows: 2 },
+      { name: "imageUrl", label: "Image", type: "image", hint: "Use a portrait image of 1080 x 1440 px (3:4). Cover passport and visa numbers before uploading." },
+      { name: "title", label: "Title (optional)", type: "text", placeholder: "Student visa, Canada" },
+      { name: "description", label: "Short description (optional)", type: "textarea", rows: 2 },
       visible("Turn off to hide this image without deleting it."),
     ],
   },
